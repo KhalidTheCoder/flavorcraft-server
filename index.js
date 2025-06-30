@@ -54,6 +54,17 @@ async function run() {
       res.send(result);
     });
 
+    app.put("/recipes/:id", async (req, res) => {
+      const id = req.params.id;
+      const filter = { _id: new ObjectId(id) };
+      const updatedRecipe = req.body;
+      const UpdatedDoc = {
+        $set: updatedRecipe,
+      };
+      const result = await recipeCollection.updateOne(filter, UpdatedDoc);
+      res.send(result);
+    });
+
     //User related APIs
     app.post("/users", async (req, res) => {
       const userProfile = req.body;
