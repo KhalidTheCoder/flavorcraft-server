@@ -34,6 +34,11 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/recipes", async (req, res) => {
+      const allRecipes = await recipeCollection.find().toArray();
+      res.send(allRecipes);
+    });
+
     app.get("/my-recipes", async (req, res) => {
       const email = req.query.email;
       if (!email) {
