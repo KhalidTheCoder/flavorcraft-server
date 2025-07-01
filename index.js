@@ -39,6 +39,12 @@ async function run() {
       res.send(allRecipes);
     });
 
+    app.get("/recipes/:id", async (req, res) => {
+      const id = req.params.id;
+      const recipe = await recipeCollection.findOne({ _id: new ObjectId(id) });
+      res.send(recipe);
+    });
+
     app.get("/my-recipes", async (req, res) => {
       const email = req.query.email;
       if (!email) {
@@ -67,6 +73,18 @@ async function run() {
         $set: updatedRecipe,
       };
       const result = await recipeCollection.updateOne(filter, UpdatedDoc);
+      res.send(result);
+    });
+
+    app.patch("/recipes/:id", async (req, res) => {
+      const id = req.params.id;
+      const { likeCount } = req.body;
+
+      const result = await recipeCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { likeCount } }
+      );
+
       res.send(result);
     });
 
