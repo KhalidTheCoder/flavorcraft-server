@@ -27,11 +27,27 @@ async function run() {
     const recipeCollection = client.db("recipeDB").collection("recipes");
 
     //Recipe related APIs
+
     app.post("/recipes", async (req, res) => {
       const newRecipe = req.body;
       console.log(newRecipe);
       const result = await recipeCollection.insertOne(newRecipe);
       res.send(result);
+    });
+
+    app.get("/recipes/top", async (req, res) => {
+      try {
+        const topRecipes = await recipeCollection
+          .find()
+          .sort({ likeCount: -1 })
+          .limit(6)
+          .toArray();
+
+        res.send(topRecipes);
+      } catch (error) {
+        console.error("Failed to fetch top recipes:", error);
+        res.status(500).send({ message: "Failed to fetch top recipes" });
+      }
     });
 
     app.get("/recipes", async (req, res) => {
