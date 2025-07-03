@@ -4,7 +4,7 @@ Backend API for the FlavorCraft recipe app.
 
 ## 🔗 Live Server
 
-https://flavor-crafter-server-gbtis7c4d-khalidthecoders-projects.vercel.app/
+https://flavor-sever-two.vercel.app/
 
 ## 🚀 Features
 
