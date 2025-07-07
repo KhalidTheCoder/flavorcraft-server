@@ -21,8 +21,6 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
     const usersCollection = client.db("recipeDB").collection("users");
     const recipeCollection = client.db("recipeDB").collection("recipes");
 
@@ -104,7 +102,6 @@ async function run() {
       res.send(result);
     });
 
-   
     app.post("/users", async (req, res) => {
       const userProfile = req.body;
       console.log(userProfile);
@@ -112,13 +109,11 @@ async function run() {
       res.send(result);
     });
 
-    
     await client.db("admin").command({ ping: 1 });
     console.log(
       "Pinged your deployment. You successfully connected to MongoDB!"
     );
   } finally {
-   
   }
 }
 run().catch(console.dir);
